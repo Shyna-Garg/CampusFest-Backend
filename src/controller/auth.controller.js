@@ -9,14 +9,16 @@ const TOKEN_LIFETIME_DAYS = 7;
 const TOKEN_EXPIRATION = `${TOKEN_LIFETIME_DAYS}d`;
 const TOKEN_COOKIE_MAX_AGE = TOKEN_LIFETIME_DAYS * 24 * 60 * 60 * 1000;
 
+
 function tokenCookieOptions() {
-    return {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        path: "/",
-    };
+  return {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+    path: "/",
+  };
 }
+
 
 function publicUser({ _id, username, email, role }) {
     return { _id, username, email, role };
