@@ -14,6 +14,13 @@ const errorHandler = require("./middlewares/error.middleware");
 
 const app = express()
 
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "CampusFest API is running 🚀",
+  });
+});
+
 app.use((req, res, next) => {
   res.vary("Origin");
   next();
