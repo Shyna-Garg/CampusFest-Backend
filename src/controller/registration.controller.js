@@ -4,6 +4,12 @@ const Event = require("../models/event.model");
 async function registerEvent(req, res) {
   try {
     const { teamName, members } = req.body;
+    if (typeof teamName !== "string" || !teamName.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Team name is required",
+      });
+    }
 
     const eventId = req.params.eventId;
     const userId = req.user.id;
@@ -47,18 +53,17 @@ async function registerEvent(req, res) {
     }
 
     const registration = await registrationModel.create({
-      eventId,
-      userId,
-      teamName,
-      members,
-    });
+  eventId,
+  userId,
+  teamName: teamName.trim(),
+  members,
+});
 
     return res.status(201).json({
       success: true,
       message: "Event registered successfully",
       data: registration,
     });
-
   } catch (err) {
     console.error("Registration Error:", err);
 
@@ -75,10 +80,7 @@ async function getMyRegistrations(req, res) {
 
     const myRegistrations = await registrationModel
       .find({ userId })
-      .populate(
-        "eventId",
-        "title venue date category bannerImage"
-      );
+      .populate("eventId", "title venue date category bannerImage");
 
     return res.status(200).json({
       success: true,
@@ -86,7 +88,6 @@ async function getMyRegistrations(req, res) {
       count: myRegistrations.length,
       data: myRegistrations,
     });
-
   } catch (err) {
     console.error("Get Registrations Error:", err);
 
@@ -97,4 +98,4 @@ async function getMyRegistrations(req, res) {
   }
 }
 
-module.exports = {registerEvent,getMyRegistrations};
+module.exports = { registerEvent, getMyRegistrations };
