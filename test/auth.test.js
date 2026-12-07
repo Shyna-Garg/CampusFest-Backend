@@ -88,7 +88,12 @@ test("login returns safe user data and preserves the admin role until the token 
     t.mock.method(User, "findById", () => ({
   select: async () => user,
 }));
-    t.mock.method(User, "findOne", async () => user);
+    t.mock.method(User, "findOne", () => ({
+        select: async (fields) => {
+            assert.equal(fields, "+password");
+            return user;
+        },
+    }));
 
     const response = await invoke(loginUser, { body: { email, password } });
 
@@ -177,7 +182,9 @@ for (const environment of ["production", "development"]) {
         t.mock.method(User, "create", async () => user);
 
         const registration = await invoke(registerUser, { body: { username, email, password } });
-        lookup.mock.mockImplementation(async () => user);
+        lookup.mock.mockImplementation(() => ({
+            select: async () => user,
+        }));
         const login = await invoke(loginUser, { body: { email, password } });
         const logout = await invoke(logoutUser, {});
         const attributes = {

@@ -129,7 +129,7 @@ async function getProductById(req, res) {
 
     const product = await Product.findById(productId).populate(
       "createdBy",
-      "username email"
+      "_id username"
     );
 
     if (!product) {

@@ -96,7 +96,7 @@ async function getAllEvents(req, res) {
 async function getEventById(req, res) {
   try {
     const eventId = req.params.id;
-    const event = await eventModel.findById(eventId).populate("createdBy");
+    const event = await eventModel.findById(eventId).populate("createdBy", "_id");
 
     if (!event) {
       return res.status(404).json({
