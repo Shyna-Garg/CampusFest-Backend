@@ -83,7 +83,7 @@ async function loginUser(req, res) {
     });
   }
 
-  const user = await userModel.findOne({ email });
+  const user = await userModel.findOne({ email }).select("+password");
 
   if (!user) {
     throw new ApiError(404, "User not found");
@@ -116,7 +116,7 @@ async function logoutUser(req, res) {
 }
 
 const getProfile = asyncHandler(async (req, res) => {
-  const user = await userModel.findById(req.user.id).select("-password");
+  const user = await userModel.findById(req.user.id).select("_id username email role createdAt updatedAt");
 
   if (!user) {
     throw new ApiError(404, "User not found");
